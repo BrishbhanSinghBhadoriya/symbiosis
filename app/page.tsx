@@ -155,11 +155,15 @@ export default function MBALandingPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-red-100 selection:text-red-900">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
         
         body {
           font-family: 'Inter', sans-serif;
           scroll-behavior: smooth;
+        }
+
+        .hero-serif {
+          font-family: 'Merriweather', serif;
         }
 
         .professional-gradient {
@@ -206,7 +210,7 @@ export default function MBALandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-32 lg:pt-24 pb-12 lg:pb-16 min-h-[85vh] flex items-center bg-cover bg-center bg-no-repeat"
+      <section className="relative pt-48 lg:pt-40 pb-32 lg:pb-36 min-h-[95vh] flex items-center bg-cover bg-center bg-no-repeat hero-serif"
         style={{ backgroundImage: "url('/symbiosis.png')" }}
       >
         {/* Dark Overlay */}
@@ -265,7 +269,7 @@ export default function MBALandingPage() {
             </div>
 
             {/* RIGHT FORM */}
-            <div className="lg:col-span-5 relative lg:mt-12">
+            <div className="lg:col-span-5 relative lg:-mt-8">
               <div className="bg-white rounded-[1.2rem] lg:rounded-[1.5rem] shadow-2xl p-5 lg:p-6 text-slate-900 w-full max-w-[420px] ml-auto">
                 <div className="text-center mb-4">
                   <h3 className="text-xl font-bold text-[#002147]">Apply for Online MBA</h3>
@@ -382,16 +386,15 @@ export default function MBALandingPage() {
           </div>
         </div>
       </section>
-
   
 
       {/* Milestones Section (Arch Images & Stats) */}
-      <section className="bg-[#eeeeee] py-20 lg:py-16 overflow-hidden">
+      <section className="bg-gray-50 py-20 lg:py-16 overflow-visible -mt-24 lg:-mt-32 relative z-20">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           {/* Arch Images Row */}
           <div className="hidden md:flex justify-center items-center gap-4 lg:gap-12 mb-32 relative">
             {/* Left Image */}
-            <div className="w-1/4 max-w-[280px] aspect-[2/3] rounded-full overflow-hidden border-[8px] lg:border-[12px] border-[#f5a623] shadow-2xl bg-[#f5a623]">
+            <div className="w-1/4 max-w-[300px] aspect-[2/3] rounded-full overflow-hidden border-[8px] lg:border-[12px] border-[#f5a623] shadow-2xl bg-[#f5a623]">
               <img
                 src="student (1).webp"
                 alt="Student 1"
@@ -400,7 +403,7 @@ export default function MBALandingPage() {
             </div>
 
             {/* Center Image (Higher) */}
-            <div className="w-1/4 max-w-[300px] aspect-[2/3] rounded-full overflow-hidden border-[8px] lg:border-[12px] border-[#49d5b0] shadow-2xl bg-[#49d5b0] -translate-y-12 lg:-translate-y-20 scale-110">
+            <div className="w-1/4 max-w-[320px] aspect-[2/3] rounded-full overflow-hidden border-[8px] lg:border-[12px] border-[#49d5b0] shadow-2xl bg-[#49d5b0] -translate-y-12 lg:-translate-y-20 scale-110">
               <img
                 src="student (3).webp"
                 alt="Student 2"
@@ -409,7 +412,7 @@ export default function MBALandingPage() {
             </div>
 
             {/* Right Image */}
-            <div className="w-1/4 max-w-[280px] aspect-[2/3] rounded-full overflow-hidden border-[8px] lg:border-[12px] border-[#c1946a] shadow-2xl bg-[#c1946a]">
+            <div className="w-1/4 max-w-[300px] aspect-[2/3] rounded-full overflow-hidden border-[8px] lg:border-[12px] border-[#c1946a] shadow-2xl bg-[#c1946a]">
               <img
                 src="student (2).webp"
                 alt="Student 3"
@@ -419,12 +422,12 @@ export default function MBALandingPage() {
           </div>
 
           {/* Stats Section */}
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-18 items-start">
             {/* Left: Heading */}
             <div className="max-w-md">
-              <h2 className="text-2xl lg:text-3xl font-bold text-[#002147] leading-tight">
-                Milestones Achieved by SSODL – <br />
-                <span className="text-[#c52f33]">The #SymbiEdge</span>
+              <h2 className="text-2xl lg:text-23xl font-bold text-[#002147] leading-tight">
+                Milestones Achieved by SSODL  <br />
+                <span className="text-[#c52f33]"> – The #SymbiEdge</span>
               </h2>
               <div className="w-full h-1 bg-[#c52f33] mt-8"></div>
             </div>
@@ -453,7 +456,7 @@ export default function MBALandingPage() {
       </section>
 
      {/* Programme Overview */}
-<section className="py-24 lg:py-32 bg-[#f8f9fa]">
+<section className="py-16 lg:py-16 bg-gray-200">
   <div className="max-w-7xl mx-auto px-4 lg:px-8">
     
     {/* Heading */}
@@ -476,7 +479,7 @@ export default function MBALandingPage() {
         <img 
           src="/student1.webp" 
           alt="Student with Laptop" 
-          className="relative z-10 w-full max-w-[400px] drop-shadow-2xl"
+          className="relative z-10 w-full max-w-[400px] drop-shadow-2xl scale-x-[-1]"
         />
       </div>
     </div>
