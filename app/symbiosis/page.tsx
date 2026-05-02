@@ -1,6 +1,7 @@
 'use client';
 import TestimonialsSection from "@/components/TestimonialsSection";
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { 
   ChevronDown, 
   Send,
@@ -26,6 +27,7 @@ interface Testimonial {
 }
 
 export default function MBALandingPage() {
+  const router = useRouter();
   const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,6 +46,14 @@ export default function MBALandingPage() {
     setIsSubmitting(true);
     setHeroFormStatus({ type: null, message: '' });
 
+    // Phone validation
+    const phoneRegex = /^[6-9]\d{9}$/;
+    if (!phoneRegex.test(heroFormData.phone)) {
+      setHeroFormStatus({ type: 'error', message: 'Enter a valid 10-digit number starting with 6-9' });
+      setIsSubmitting(false);
+      return;
+    }
+
     const result = await submitEnquiry({
       ...heroFormData,
       university: 'Symbiosys',
@@ -51,10 +61,8 @@ export default function MBALandingPage() {
     });
     
     if (result.success) {
-      setHeroFormStatus({ type: 'success', message: 'Enquiry submitted successfully!' });
-      setHeroFormData({ name: '', email: '', phone: '', state: '', course: 'Online MBA' });
-      // Reset success message after 5 seconds
-      setTimeout(() => setHeroFormStatus({ type: null, message: '' }), 5000);
+      router.push('/thank-you');
+      setHeroFormData({ name: '', email: '', phone: '', state: '', course: '' });
     } else {
       setHeroFormStatus({ type: 'error', message: result.message });
     }

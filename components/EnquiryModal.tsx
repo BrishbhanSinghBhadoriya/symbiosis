@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { X, Send, CheckCircle2 } from 'lucide-react';
 import { submitEnquiry } from '@/app/actions/enquiry';
+import { useRouter } from 'next/navigation';
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -12,6 +13,7 @@ interface EnquiryModalProps {
 }
 
 export default function EnquiryModal({ isOpen, onClose, university, campaign }: EnquiryModalProps) {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -42,6 +44,14 @@ export default function EnquiryModal({ isOpen, onClose, university, campaign }: 
     setIsSubmitting(true);
     setError(null);
 
+    // Phone validation
+    const phoneRegex = /^[6-9]\d{9}$/;
+    if (!phoneRegex.test(formData.phone)) {
+      setError("Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.");
+      setIsSubmitting(false);
+      return;
+    }
+
     const result = await submitEnquiry({
       ...formData,
       university: university || 'Symbiosys',
@@ -49,12 +59,9 @@ export default function EnquiryModal({ isOpen, onClose, university, campaign }: 
     });
 
     if (result.success) {
-      setIsSubmitted(true);
-      setTimeout(() => {
-        setIsSubmitted(false);
-        onClose();
-        setFormData({ name: '', email: '', phone: '', state: '', course: '' });
-      }, 3000);
+      router.push('/thank-you');
+      onClose();
+      setFormData({ name: '', email: '', phone: '', state: '', course: '' });
     } else {
       setError(result.message);
     }
